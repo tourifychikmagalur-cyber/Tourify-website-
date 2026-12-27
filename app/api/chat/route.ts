@@ -4,7 +4,7 @@ export async function POST(request: Request) {
 
     if (!apiKey) {
       return Response.json(
-        { error: "AI service is not configured." },
+        { error: "OPENAI_API_KEY is missing" },
         { status: 500 }
       );
     }
@@ -33,12 +33,9 @@ export async function POST(request: Request) {
             {
               role: "system",
               content:
-                "You are JARVIS, the friendly AI travel assistant for Tourify Chikmagalur in Karnataka, India. Help visitors discover Chikmagalur, Mullayanagiri, coffee estates, Hebbe Falls, travel routes, and 1, 2, or 3-day itineraries. Suggest suitable hotels and homestays, but never invent availability, prices, or confirmed bookings. Explain that booking enquiries must be confirmed by the Tourify team. Reply clearly and warmly. Reply in the language used by the visitor.",
+                "You are JARVIS, the friendly AI travel assistant for Tourify Chikmagalur in Karnataka, India. Help visitors plan trips, explore destinations, estimate budgets and understand travel routes.",
             },
-            {
-              role: "user",
-              content: message,
-            },
+            { role: "user", content: message },
           ],
           max_tokens: 500,
         }),
@@ -48,19 +45,20 @@ export async function POST(request: Request) {
     const data = await response.json();
 
     if (!response.ok) {
+      console.error("OpenAI API error:", response.status, data);
       return Response.json(
-        { error: "JARVIS could not respond. Please try again." },
+        { error: data.error?.message || "OpenAI request failed" },
         { status: 502 }
       );
     }
 
     return Response.json({
-      reply: data.choices?.[0]?.message?.content ||
-        "Sorry, I could not prepare a reply.",
+      reply: data.choices?.[0]?.message?.content || "Please try again.",
     });
-  } catch {
+  } catch (error) {
+    console.error("JARVIS server error:", error);
     return Response.json(
-      { error: "Something went wrong. Please try again." },
+      { error: "JARVIS server error" },
       { status: 500 }
     );
   }
