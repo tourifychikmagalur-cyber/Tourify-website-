@@ -79,13 +79,20 @@ export default function Home() {
 
             <div className="numbers">
               <span>🏆 5,000+<small>Happy Travelers</small></span>
-              <span>⭐ 4.9/5<small>Rating</small></span>
-              <span>⛰ 50+<small>Experiences</small></span>
-            </div>
-
-            <button className="green-btn" onClick={() => setChat(true)}>
-              ▶ Plan Your Trip
-            </button>
+              <a
+  className="stay-card"
+  key={s[0]}
+  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ", Chikmagalur, Karnataka")}`}
+  target="_blank"
+  rel="noreferrer"
+  style={{ color: "inherit", textDecoration: "none" }}
+>
+  <img src={s[2]} alt={s[0]} />
+  <b>{s[0]}</b>
+  <span>⭐ 4.9 · Guest Favourite</span>
+  <strong>From {s[1]} / night</strong>
+  <span>📍 View Location →</span>
+</a>
           </div>
 
           <div className="jarvis-card">
@@ -179,13 +186,20 @@ export default function Home() {
             </div>
             <div className="stay-grid">
               {stays.map(s => (
-                <article className="stay-card" key={s[0]}>
-                  <img src={s[2]} alt={s[0]} />
-                  <b>{s[0]}</b>
-                  <span>⭐ 4.9 · Guest Favourite</span>
-                  <strong>From {s[1]} / night</strong>
-                  <a href="https://wa.me/919180160779">Enquire →</a>
-                </article>
+                <a
+  className="stay-card"
+  key={s[0]}
+  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ", Chikmagalur, Karnataka")}`}
+  target="_blank"
+  rel="noreferrer"
+  style={{ color: "inherit", textDecoration: "none" }}
+>
+  <img src={s[2]} alt={s[0]} />
+  <b>{s[0]}</b>
+  <span>⭐ 4.9 · Guest Favourite</span>
+  <strong>From {s[1]} / night</strong>
+  <span>📍 View Location →</span>
+</a>
               ))}
             </div>
           </section>
