@@ -71,44 +71,46 @@ export default function Home() {
 
       <div className="dashboard" id="home">
 
-        <section className="hero">
-          <div className="hero-text">
-            <span className="eyebrow">EXPLORE · STAY · SHOP · EXPERIENCE</span>
-            <h1>Discover<br /><em>Chikmagalur</em> 🌿</h1>
-            <h3>The Land of Coffee, Misty Hills & Wild Adventures</h3>
+        
+<section className="hero">
+  <div className="hero-text">
+    <span className="eyebrow">
+      EXPLORE · STAY · SHOP · EXPERIENCE
+    </span>
 
-            <div className="numbers">
-              <span>🏆 5,000+<small>Happy Travelers</small></span>
-              <a
-  className="stay-card"
-  key={s[0]}
-  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s[0] + ", Chikmagalur, Karnataka")}`}
-  target="_blank"
-  rel="noreferrer"
-  style={{ color: "inherit", textDecoration: "none" }}
->
-  <img src={s[2]} alt={s[0]} />
-  <b>{s[0]}</b>
-  <span>⭐ 4.9 · Guest Favourite</span>
-  <strong>From {s[1]} / night</strong>
-  <span>📍 View Location →</span>
-</a>
-     </div>
-         </div>
+    <h1>
+      Discover<br />
+      <em>Chikmagalur</em> 🌿
+    </h1>
 
-          <div className="jarvis-card">
-            <div className="robot">🤖</div>
-            <div>
-              <h2>JARVIS AI</h2>
-              <p>Your Personal Travel Assistant</p>
-              <p>✓ Plan Trips</p>
-              <p>✓ Find Homestays</p>
-              <p>✓ Suggest Places</p>
-              <p>✓ Travel Guidance</p>
-              <button onClick={() => setChat(true)}>Talk to JARVIS →</button>
-            </div>
-          </div>
-        </section>
+    <h3>
+      The Land of Coffee, Misty Hills & Wild Adventures
+    </h3>
+
+    <div className="numbers">
+      <span>
+        🏆 5,000+
+        <small>Happy Travelers</small>
+      </span>
+    </div>
+  </div>
+
+  <div className="jarvis-card">
+    <div className="robot">🤖</div>
+    <div>
+      <h2>JARVIS AI</h2>
+      <p>Your Personal Travel Assistant</p>
+      <p>✓ Plan Trips</p>
+      <p>✓ Find Homestays</p>
+      <p>✓ Suggest Places</p>
+      <p>✓ Travel Guidance</p>
+      <button onClick={() => setChat(true)}>
+        Talk to JARVIS →
+      </button>
+    </div>
+  </div>
+</section>
+        
 
         <section className="booking" id="booking">
           <div className="tabs">
