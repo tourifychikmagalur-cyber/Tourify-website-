@@ -93,7 +93,8 @@ export default function Home() {
   <strong>From {s[1]} / night</strong>
   <span>📍 View Location →</span>
 </a>
-          </div>
+     </div>
+         </div>
 
           <div className="jarvis-card">
             <div className="robot">🤖</div>
