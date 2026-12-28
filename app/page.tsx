@@ -50,33 +50,188 @@ export default function Home(){
   catch(e){setMessages(m=>[...m,{role:"assistant",text:e instanceof Error?e.message:"Please check the JARVIS chat service configuration."}]);}
   finally{setBusy(false);}
  }
- return <main id="top">
-  <header className="topbar"><a className="brand" href="#top"><span className="mountain">⌁</span><span><b>Tourify</b><small>Chikmagalur</small></span></a>
-   <nav><a className="active" href="#top">Home</a><a href="#destinations">Explore⌄</a><a href="#stays">Stay</a><a href="#experiences">Experiences</a><a href="#planner">Trip Planner</a><a href="#jarvis">JARVIS AI</a></nav>
-   <a className="search" href="#destinations" aria-label="Search">⌕</a><button className="pill" onClick={()=>setChat(true)}>Plan My Trip</button>
-  </header>
-  <section className="hero">
-   <div className="hero-copy"><span className="eyebrow">✦ Explore Chikmagalur with AI</span><h1>Tourify Chikmagalur</h1><p>Your smart travel companion to explore mountains, coffee estates, waterfalls and hidden gems.</p>
-    <div className="actions"><button className="pill" onClick={()=>setChat(true)}>✦ Plan with JARVIS</button><a className="outline" href="#destinations">Explore Places&nbsp; →</a></div>
-    <div className="stats"><div><b>♧　4.9★</b><small>Traveler Rating</small></div><div><b>♟　10K+</b><small>Happy Travelers</small></div><div><b>◢　50+</b><small>Curated Experiences</small></div></div>
-   </div>
-   <div className="orb-wrap"><div className="orb"><span>Meet</span><b>JARVIS AI</b><small>Your Personal<br/>Travel Assistant</small></div><div className="wave"></div></div>
-  </section>
-  <section className="services" id="experiences">{services.map(([icon,title,sub,desc],i)=><button className="service" key={title} onClick={()=>{setChat(true);setDraft(`Help me with ${title.toLowerCase()} in Chikmagalur.`)}}><span>{icon}</span><b>{title}</b><small>{sub}</small></button>)}</section>
-  <section className="destinations" id="destinations"><div className="section-head"><h2>Popular Destinations</h2><a href="#planner">View All →</a></div><div className="place-grid">{places.map(([name,desc,img])=><article className="place" key={name} style={{backgroundImage:`linear-gradient(0deg,rgba(0,15,14,.94),transparent 65%),url("${img}")`}}><button className="heart" aria-label={`Save ${name}`} onClick={e=>e.currentTarget.classList.toggle("liked")}>♡</button><div><h3>{name}</h3><p>{desc}</p></div></article>)}</div></section>
-  <section className="route-section" id="routes">
-   <div className="section-head"><h2>Chikmagalur One-Day Tour Routes</h2><a href="tel:9180160779">Call to enquire →</a></div>
-   <p className="route-intro">Choose a route. Each option is a one-day tour. Prices shown are full-round amounts.</p>
-   <div className="route-grid">{routes.map((route,i)=><article className="route-card" key={route.name}>
-    <div className="route-number">ROUTE {i+1}</div><div className="route-content"><h3>{route.name}</h3><p>{route.places}</p><strong>{route.price} FULL ROUND{i===3?" (JEEP)":""}</strong><small>{route.extra}</small>
-    <a className="route-book" href={`https://wa.me/919180160779?text=${encodeURIComponent(`Hello Tourify, I am interested in Route ${i+1}: ${route.name} (${route.price} full round). Please share availability.`)}`}>Enquire about this route →</a></div>
-   </article>)}</div>
-   <div className="sunset-note">Add a golden sunset at Hirekolale Lake</div>
-  </section>
-  <section className="bottom-grid" id="planner"><article className="feature planner"><span className="feature-icon">▦</span><h2>AI Trip Planner</h2><p>Get a personalised itinerary for your Chikmagalur trip in seconds.</p><button className="pill" onClick={()=>setChat(true)}>Create My Itinerary →</button></article>
-   <article className="feature talk" id="jarvis"><span className="feature-icon">🤖</span><h2>Talk to JARVIS</h2><p>Ask anything about places, stays, weather, budget or travel plans.</p><button className="pill" onClick={()=>setChat(true)}>▣ Chat with JARVIS</button><span className="bot">🤖</span></article></section>
-  <footer id="contact">© {new Date().getFullYear()} Tourify Chikmagalur · Explore more, worry less.<br/>
-   <a href="tel:9180160779">Call 9180160779</a> · <a href="https://wa.me/919180160779">WhatsApp 9180160779</a> · <a href="mailto:tourifychikmagalur@gmail.com">tourifychikmagalur@gmail.com</a></footer>
-  {chat&&<div className="modal-backdrop" onClick={()=>setChat(false)}><section className="chatbox" onClick={e=>e.stopPropagation()}><header><div><b>🤖 JARVIS AI</b><small>Your Tourify travel assistant</small></div><div className="chat-tools"><button title="Toggle spoken replies" onClick={()=>setVoiceOn(v=>!v)}>{voiceOn?"🔊":"🔇"}</button><button onClick={()=>setChat(false)}>✕</button></div></header><div className="messages">{messages.map((m,i)=><div className={`bubble ${m.role}`} key={i}>{m.text}</div>)}{busy&&<div className="bubble assistant">JARVIS is thinking…</div>}</div><div className="quick">{["Plan a 2-day trip","Best waterfalls","Estimate my budget"].map(x=><button key={x} onClick={()=>send(x)}>{x}</button>)}</div><form onSubmit={e=>{e.preventDefault();send()}}><button type="button" className="mic" onClick={startVoice} title="Speak to JARVIS">{listening?"🎙️ Listening…":"🎤"}</button><input value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Ask JARVIS anything…" /><button className="pill" disabled={busy}>Send</button></form></section></div>}
- </main>
+ 
+return (
+  <main id="top">
+    <header className="topbar">
+      <a className="brand" href="#top">
+        <span className="mountain">▲</span>
+        <span><b>TOURIFY</b><small>CHIKMAGALUR</small></span>
+      </a>
+      <nav>
+        <a href="#top">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#stays">Homestays</a>
+        <a href="#packages">Packages</a>
+        <a href="#store">Store</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#jarvis">JARVIS AI</a>
+      </nav>
+      <a className="pill" href="https://wa.me/919180160779">Book Now</a>
+    </header>
+
+    <section className="hero">
+      <div className="hero-copy">
+        <span className="eyebrow">EXPLORE • STAY • SHOP • EXPERIENCE</span>
+        <h1>Discover <span>Chikmagalur</span></h1>
+        <p>The Land of Coffee, Misty Hills and Wild Adventures.</p>
+        <div className="actions">
+          <button className="pill" onClick={() => setChat(true)}>Plan My Trip</button>
+          <a className="outline" href="#destinations">Explore Places →</a>
+        </div>
+        <div className="stats">
+          <div><b>4.9★</b><small>Traveler Rating</small></div>
+          <div><b>10K+</b><small>Happy Travelers</small></div>
+          <div><b>50+</b><small>Experiences</small></div>
+        </div>
+      </div>
+      <div className="orb-wrap">
+        <div className="orb">
+          <span>Meet</span><b>JARVIS AI</b>
+          <small>Your Personal Travel Assistant</small>
+        </div>
+      </div>
+    </section>
+
+    <section className="services" id="experiences">
+      {services.map(([icon,title,sub],i) => (
+        <a className="service" key={title}
+          href={i===0 ? "#planner" : i===2 ? "#stays" : "#destinations"}>
+          <span>{icon}</span><b>{title}</b><small>{sub}</small>
+        </a>
+      ))}
+    </section>
+
+    <section className="destinations" id="destinations">
+      <div className="section-head">
+        <h2>Featured Destinations</h2>
+        <a href="#routes">View All →</a>
+      </div>
+      <div className="place-grid">
+        {places.map(([name,desc,img]) => (
+          <article className="place" key={name}
+            style={{backgroundImage:`linear-gradient(0deg,#00100f,transparent 80%),url("${img}")`}}>
+            <div><h3>{name}</h3><p>{desc}</p></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section className="destinations" id="stays">
+      <div className="section-head"><h2>Homestays & Resorts</h2></div>
+      <div className="place-grid">
+        {[
+          ["Coffee Estate Homestay","Beautiful coffee estate stay","https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8"],
+          ["Mountain View Stay","Peaceful hill experience","https://images.unsplash.com/photo-1510798831971-661eb04b3739"],
+          ["Luxury Nature Resort","Relax in nature","https://images.unsplash.com/photo-1571896349842-33c89424de2d"]
+        ].map(([name,desc,img]) => (
+          <article className="place" key={name}
+            style={{backgroundImage:`linear-gradient(0deg,#00100f,transparent 80%),url("${img}")`}}>
+            <div><h3>{name}</h3><p>{desc}</p>
+              <a href="https://wa.me/919180160779">Enquire →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section className="route-section" id="routes">
+      <div className="section-head"><h2>Tour Packages</h2></div>
+      <div className="route-grid">
+        {routes.map((route,i) => (
+          <article className="route-card" key={route.name}>
+            <div className="route-number">TRIP {i+1}</div>
+            <div className="route-content">
+              <h3>{route.name}</h3>
+              <p>{route.places}</p>
+              <strong>{route.price}</strong>
+              <a className="route-book"
+                href={`https://wa.me/919180160779?text=${encodeURIComponent("Hello Tourify, I want details about "+route.name)}`}>
+                Book Package →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section className="destinations" id="store">
+      <div className="section-head"><h2>Coffee & Local Products Store</h2></div>
+      <div className="place-grid">
+        {[
+          ["Chikmagalur Coffee","Fresh local coffee","https://images.unsplash.com/photo-1447933601403-0c6688de566e"],
+          ["Pure Wild Honey","Local honey","https://images.unsplash.com/photo-1587049352851-8d4e89133924"],
+          ["Organic Spices","Local spice collection","https://images.unsplash.com/photo-1596040033229-a9821ebd058d"],
+          ["Estate Tea","Fresh estate tea","https://images.unsplash.com/photo-1544787219-7f47ccb76574"]
+        ].map(([name,desc,img]) => (
+          <article className="place" key={name}
+            style={{backgroundImage:`linear-gradient(0deg,#00100f,transparent 80%),url("${img}")`}}>
+            <div><h3>{name}</h3><p>{desc}</p>
+              <a href={`https://wa.me/919180160779?text=${encodeURIComponent("Hello Tourify, I am interested in "+name)}`}>Enquire →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section className="bottom-grid" id="planner">
+      <article className="feature planner">
+        <h2>AI Travel Planning</h2>
+        <p>Plan your Chikmagalur journey with JARVIS.</p>
+        <button className="pill" onClick={() => setChat(true)}>Plan My Trip →</button>
+      </article>
+      <article className="feature talk" id="jarvis">
+        <h2>Meet JARVIS AI 🤖</h2>
+        <p>Your personal Tourify travel assistant.</p>
+        <button className="pill" onClick={() => setChat(true)}>Chat with JARVIS</button>
+      </article>
+    </section>
+
+    <section className="destinations">
+      <div className="section-head"><h2>Find Tourify on Google Maps</h2></div>
+      <a className="pill" href="https://maps.app.goo.gl/L4wMZRFf2R7stAL7A">
+        Open Google Maps →
+      </a>
+    </section>
+
+    <footer id="contact">
+      © {new Date().getFullYear()} Tourify Chikmagalur
+      <p>Explore more. Stay longer. Experience nature.</p>
+      <a href="https://wa.me/919180160779">WhatsApp</a>
+      {" · "}
+      <a href="mailto:tourifychikmagalur@gmail.com">Email</a>
+    </footer>
+
+    {chat && (
+      <div className="modal-backdrop" onClick={() => setChat(false)}>
+        <section className="chatbox" onClick={e => e.stopPropagation()}>
+          <header>
+            <div><b>🤖 JARVIS AI</b><small>Your Tourify travel assistant</small></div>
+            <div className="chat-tools">
+              <button onClick={() => setVoiceOn(v => !v)}>{voiceOn ? "🔊" : "🔇"}</button>
+              <button onClick={() => setChat(false)}>✕</button>
+            </div>
+          </header>
+          <div className="messages">
+            {messages.map((m,i) => (
+              <div className={`bubble ${m.role}`} key={i}>{m.text}</div>
+            ))}
+            {busy && <div className="bubble assistant">JARVIS is thinking…</div>}
+          </div>
+          <div className="quick">
+            {["Plan a 2-day trip","Best waterfalls","Estimate my budget"].map(x => (
+              <button key={x} onClick={() => send(x)}>{x}</button>
+            ))}
+          </div>
+          <form onSubmit={e => {e.preventDefault();send();}}>
+            <button type="button" className="mic" onClick={startVoice}>🎤</button>
+            <input value={draft} onChange={e => setDraft(e.target.value)}
+              placeholder="Ask JARVIS anything…" />
+            <button className="pill" disabled={busy}>Send</button>
+          </form>
+        </section>
+      </div>
+    )}
+  </main>
+);
 }
