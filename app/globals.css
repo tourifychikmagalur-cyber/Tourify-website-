@@ -151,3 +151,30 @@ button:hover {
     transform: scale(.55);
   }
 }
+/* TOURIFY NEON BLUE THEME */
+:root {
+  --cyan: #00CFFF;
+  --bg: #080D18;
+  --panel: #101B2B;
+  --line: #203B55;
+  --white: #F2F8FF;
+}
+
+body {
+  background: #080D18 !important;
+  color: #F2F8FF !important;
+}
+
+.route-card {
+  background: #101B2B !important;
+  color: #F2F8FF !important;
+  border-color: #203B55 !important;
+}
+
+button, .nav-cta {
+  border-color: #00CFFF;
+}
+
+button:hover, a:hover {
+  color: #00CFFF;
+}
