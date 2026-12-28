@@ -154,10 +154,20 @@ export default function Home() {
             </div>
             <div className="destination-grid">
               {destinations.map(d => (
-                <article className="destination" key={d.name}>
-                  <img src={d.image} alt={d.name} />
-                  <div><b>{d.name}</b><small>{d.desc}</small></div>
-                </article>
+               <a
+  className="destination"
+  key={d.name}
+  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name + ", Chikmagalur, Karnataka")}`}
+  target="_blank"
+  rel="noreferrer"
+  style={{ color: "inherit", textDecoration: "none" }}
+>
+  <img src={d.image} alt={d.name} />
+  <div>
+    <b>{d.name}</b>
+    <small>{d.desc}</small>
+  </div>
+</a> 
               ))}
             </div>
           </section>
