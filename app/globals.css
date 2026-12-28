@@ -18,3 +18,37 @@
 .sunset-note{margin-top:18px;text-align:center;text-transform:uppercase;font-weight:800;letter-spacing:.7px;padding:17px;border-radius:16px;background:linear-gradient(90deg,#4c2815,#a35b20,#4c2815);color:#fff4dc}
 footer a{color:#62e8d9;font-weight:700;margin:5px}
 @media(max-width:700px){.route-grid{grid-template-columns:1fr}.route-content{padding:16px}.route-content h3{font-size:17px}.route-content strong{font-size:20px}.route-number{font-size:11px;padding:9px}.route-intro{line-height:1.5}}
+/* TOURIFY CHIKMAGALUR - Premium Theme */
+:root {
+  --cyan: #65E6B2;
+  --bg: #111111;
+  --line: #303B35;
+  --white: #F2F8F5;
+}
+
+body {
+  background: #111111;
+  color: #F2F8F5;
+}
+
+.route-card {
+  background: #164C3C;
+  color: #F2F8F5;
+  border: 1px solid #303B35;
+  border-radius: 14px;
+}
+
+.route-number {
+  background: #65E6B2;
+  color: #071B16;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .route-grid {
+    grid-template-columns: 1fr;
+  }
+}
