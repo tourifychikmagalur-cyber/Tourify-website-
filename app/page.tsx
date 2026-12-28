@@ -189,17 +189,26 @@ export default function Home() {
             </section>
 
             <section className="map-card">
-              <h3>⛰ Live Tourist Map</h3>
-              <div className="map-image">
-                <span>📍 Mullayanagiri</span>
-                <span>📍 Hebbe Falls</span>
-                <span>📍 Bababudangiri</span>
-              </div>
-              <a href="https://www.google.com/maps/search/tourist+places+Chikmagalur/" target="_blank">
-                Explore Interactive Map →
-              </a>
-            </section>
+  <h3>⛰ TOURIFY Live Tourist Map</h3>
 
+  <iframe
+    title="Chikmagalur Tourist Map"
+    src="https://maps.google.com/maps?q=Chikmagalur%2C%20Karnataka&output=embed"
+    width="100%"
+    height="300"
+    style={{ border: 0, borderRadius: "12px" }}
+    loading="lazy"
+    allowFullScreen
+  />
+
+  <a
+    href="https://www.google.com/maps/dir/?api=1&origin=Mullayanagiri,+Karnataka&destination=Kemmanagundi,+Karnataka&waypoints=Hebbe+Falls,+Karnataka%7CBaba+Budangiri,+Karnataka&travelmode=driving"
+    target="_blank"
+    rel="noreferrer"
+  >
+    📍 View 4-Place Driving Route →
+  </a>
+</section>
             <section className="trending">
               <h2>⚡ Trending Experiences</h2>
               {["☕ Coffee Estate Walk", "🌄 Sunrise Trek", "💧 Waterfall Trail", "🏕 Camping in Hills"].map(x => (
