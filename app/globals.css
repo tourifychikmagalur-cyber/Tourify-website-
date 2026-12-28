@@ -52,3 +52,102 @@ button {
     grid-template-columns: 1fr;
   }
 }
+/* TOURIFY - Advanced Premium UI */
+:root {
+  --cyan: #65E6B2;
+  --bg: #111111;
+  --panel: #171D19;
+  --line: #303B35;
+  --white: #F2F8F5;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-size: 14px;
+}
+
+.topbar {
+  background: #101512;
+  border-bottom: 1px solid #303B35;
+}
+
+.hero {
+  background-color: #111111;
+}
+
+.eyebrow {
+  color: #65E6B2;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+}
+
+.hero p {
+  font-size: 15px;
+}
+
+.orb-wrap {
+  transform: scale(.65);
+  transform-origin: center;
+}
+
+.services {
+  gap: 8px;
+}
+
+.service,
+.route-card,
+.feature {
+  background: #171D19;
+  border: 1px solid #303B35;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.service {
+  font-size: 12px;
+}
+
+.route-card {
+  color: #F2F8F5;
+  overflow: hidden;
+}
+
+.route-number {
+  background: #65E6B2;
+  color: #071B16;
+}
+
+.route-content h3 {
+  font-size: 16px;
+}
+
+.route-content p {
+  font-size: 12px;
+}
+
+button,
+.pill,
+.route-book {
+  border-radius: 20px;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 700px) {
+  .route-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .orb-wrap {
+    transform: scale(.55);
+  }
+}
