@@ -305,7 +305,7 @@ export default function Home() {
             <p>Your Tourify Travel Assistant</p>
             <div className="chat-message">Hello! Welcome to Tourify. How can I help you plan your Chikmagalur trip?</div>
             <input value={question} onChange={e => setQuestion(e.target.value)} placeholder="Ask about Chikmagalur..." />
-            <a href={`https://wa.me/919180160779?text=${encodeURIComponent(question)}`}>Send Enquiry →</a>
+            <p>Ask JARVIS about Chikmagalur destinations, stays and trips.</p>
           </div>
         </div>
       )}
