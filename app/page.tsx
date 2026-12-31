@@ -475,6 +475,6 @@ a, .price, .highlight {
   color: #00CFFF !important;
 }
 `}</style>
-    );
-      }.
+  );
+      }
       
