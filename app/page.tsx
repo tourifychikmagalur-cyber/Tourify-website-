@@ -474,3 +474,4 @@ h1, h2, h3, .heading {
 a, .price, .highlight {
   color: #00CFFF !important;
 }
+`}</style>
