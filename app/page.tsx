@@ -440,13 +440,9 @@ export default function Home() {
           .heading h2{font-size:16px}
         }
 
-:root {
-  --cyan: #00CFFF;
-  --bg: #080D18;
-  --panel: #101B2B;
-  --line: #203B55;
-  --white: #F2F8FF;
+`}</style>
+    );
 }
 
-body, main {
-  background: #080D18 !important
+
+      
