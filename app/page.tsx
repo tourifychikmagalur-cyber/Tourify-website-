@@ -438,7 +438,8 @@ export default function Home() {
           .product-grid{grid-template-columns:repeat(2,1fr)}
           .benefits{display:grid;grid-template-columns:1fr 1fr}
           .heading h2{font-size:16px}
-        /* TOURIFY ELECTRIC BLUE THEME */
+        }
+
 :root {
   --cyan: #00CFFF;
   --bg: #080D18;
@@ -448,33 +449,4 @@ export default function Home() {
 }
 
 body, main {
-  background: #080D18 !important;
-  color: #F2F8FF !important;
-}
-
-.navbar, .booking, .jarvis-card,
-.weather, .map-card, .trending,
-.stay-card, .destination, .package-card,
-.product, .benefits, .chat-window {
-  background-color: #101B2B !important;
-  border-color: #167FA8 !important;
-  color: #F2F8FF !important;
-}
-
-button, .green-btn {
-  background-color: #00BFFF !important;
-  border-color: #00CFFF !important;
-  color: #06121F !important;
-}
-
-h1, h2, h3, .heading {
-  color: #F2F8FF !important;
-}
-
-a, .price, .highlight {
-  color: #00CFFF !important;
-}
-`}</style>
-  );
-      }
-      
+  background: #080D18 !important
